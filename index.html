@@ -24,10 +24,12 @@ svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-li
 header,footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--edge);position:relative;z-index:1}
 header{border-bottom:1px solid var(--line)}
 nav,.tools,.options,.camera,.panel,#player,.row,#light,.picker{display:flex;align-items:center}
+nav a,.previews a{color:inherit;text-decoration:none;border-radius:8px}
+nav a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 nav{height:100%;gap:clamp(16px,2.2vw,44px)}
-nav button{height:100%;padding:0 8px;font-size:16px;font-weight:650;color:var(--muted);position:relative;border-radius:0}
-nav button[aria-pressed=true],nav button:enabled:hover{color:var(--accent);background:none}
-nav button[aria-pressed=true]::after{content:"";height:3px;background:currentColor;position:absolute;inset:auto 0 -1px}
+nav :is(button,a){height:100%;padding:0 8px;font-size:16px;font-weight:650;color:var(--muted);position:relative;border-radius:0}
+nav [aria-pressed=true],nav [aria-current=page],nav :is(button,a):hover{color:var(--accent);background:none}
+nav :is([aria-pressed=true],[aria-current=page])::after{content:"";height:3px;background:currentColor;position:absolute;inset:auto 0 -1px}
 .tools,.options{justify-self:end;gap:4px;font-size:14px}
 #overview{margin-right:7px}
 .tools svg{width:19px;height:19px}
@@ -78,10 +80,10 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;padding:3px 5px;font:60
 #gallery::backdrop{background:#1b1019a8}
 #gallery .row{margin-bottom:12px}
 .previews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.previews button{display:block;padding:0;text-align:left;font-weight:650;font-size:16px}
+.previews a{display:block;padding:0;text-align:left;font-weight:650;font-size:16px}
 .previews img{display:block;width:100%;height:clamp(160px,47vh,36vw);object-fit:cover;border-radius:8px}
 .previews span{display:flex;align-items:center;justify-content:space-between;padding:13px 8px 9px}
-.previews button:hover{color:var(--accent)}
+.previews a:hover,.previews a[aria-current]{color:var(--accent);background:var(--soft)}
 body.clean{grid-template-rows:1fr}
 .clean header,.clean footer,.clean .panel{display:none}
 body.busy footer,body.busy .panel{visibility:hidden}
@@ -92,14 +94,14 @@ body.busy footer,body.busy .panel{visibility:hidden}
   #overview{margin:0}
   #player{gap:3px}
   nav{gap:12px}
-  nav button{font-size:15px}
+  nav :is(button,a){font-size:15px}
 }
 @media(max-width:710px){
   :root{--edge:12px;--top:54px;--bottom:calc(58px + env(safe-area-inset-bottom))}
   header{grid-template-columns:auto 1fr auto;padding:0 8px}
   nav{justify-self:center}
   nav{gap:8px}
-  nav button{padding:0 5px;font-size:14px}
+  nav :is(button,a){padding:0 5px;font-size:14px}
   .tools button{padding:0 9px;min-height:40px}
   .camera .picker{width:108px}
   .camera button{width:30px}
@@ -114,7 +116,7 @@ body.busy footer,body.busy .panel{visibility:hidden}
   #light button{padding:0 9px}
   #gallery{padding:10px 16px}
   .previews{grid-template-columns:1fr;gap:10px}
-  .previews button{display:flex;justify-content:flex-start;gap:16px}
+  .previews a{display:flex;justify-content:flex-start;gap:16px}
   .previews img{width:48%;height:22dvh;object-fit:cover}
   .previews span{flex:1;font-size:15px}
 }
@@ -124,7 +126,7 @@ body.busy footer,body.busy .panel{visibility:hidden}
   .camera .picker select{height:36px;padding:0 21px 0 5px;font-size:13px}
   .camera .picker svg{right:5px;width:13px}
   nav{gap:clamp(5px,10vw - 27px,12px)}
-  nav button{padding:0 3px}
+  nav :is(button,a){padding:0 3px}
   .tools button{padding:0 6px}
   .switch{padding:0 5px}
   #player .picker{width:clamp(106px,32vw,148px)}
@@ -135,11 +137,11 @@ body.busy footer,body.busy .panel{visibility:hidden}
 }
 @media(max-width:390px){
   header{padding:0 5px}
-  nav button{padding:0 2px;font-size:13px}
+  nav :is(button,a){padding:0 2px;font-size:13px}
   .tools button{padding:0 6px}
   .tools{gap:0}
   #light button{padding:0 7px}
-  .previews button{gap:4px}
+  .previews a{gap:4px}
 }
 @media(max-height:500px) and (min-width:540px){
   :root{--top:45px;--bottom:50px;--edge:10px}
@@ -159,7 +161,7 @@ body.busy footer,body.busy .panel{visibility:hidden}
   #light button{min-height:32px}
   .options{gap:2px}
   .previews{grid-template-columns:repeat(3,1fr);gap:10px}
-  .previews button{display:block}
+  .previews a{display:block}
   .previews img{width:100%;height:48dvh}
   .previews span{padding:6px}
   #gallery{padding:8px 16px}
@@ -202,6 +204,103 @@ body.sitting #stick,body.sitting #dash,.clean #actions,.busy #actions{display:no
   #actions kbd{display:none}
   body.explore:not(.clean,.busy) #stick{left:10px;bottom:10px;width:92px;height:92px}
 }
+.language{position:relative;display:inline-flex;align-items:center;border-radius:8px;height:42px}
+.language svg{position:absolute;left:9px;z-index:1}
+.language select{appearance:none;padding:0 10px 0 34px;height:100%;font-weight:600}
+.switch[aria-checked=true] i{flex:none}
+.solo .camera .picker{width:164px}
+.solo .decor{grid-column:2;display:flex;align-items:center;gap:22px}
+.decor label{display:flex;align-items:center;gap:6px;font-weight:600}
+.decor .picker{background:var(--soft);border-radius:9px;width:110px}
+.decor label+label .picker{width:158px}
+.decor select{height:38px}
+html:lang(ja){font-family:"Yu Gothic UI","Meiryo","Hiragino Sans",sans-serif}
+html:lang(ja) .previews span{line-height:1.5;word-break:normal;text-wrap:balance}
+.previews span svg{flex:none}
+@media(max-width:1000px){
+  .language{width:40px;justify-content:center}
+  .language svg{left:auto}
+  .language select{width:100%;padding:0;color:transparent}
+  .language option{color:var(--ink)}
+  #overview span{display:none}
+  #overview{margin:0}
+  .solo .camera .picker{width:148px}
+}
+@media(max-width:880px){
+  .solo .decor{gap:12px}
+  .decor label{gap:4px}
+  .decor .picker{width:97px}
+  .decor label+label .picker{width:146px}
+  .solo .camera .picker{width:144px}
+  html:lang(ja) nav{gap:10px}
+  html:lang(ja) nav :is(button,a){padding:0 4px}
+}
+@media(max-width:740px){
+  .language{width:36px}
+  .solo .camera .picker{width:144px}
+  .solo .camera button{width:27px}
+  .solo.room{--bottom:100px}
+  .solo.room footer{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0}
+  .solo.room .decor{grid-row:1;grid-column:1/-1;justify-self:center;gap:18px}
+  .solo.room #illustration{grid-row:2;grid-column:1}
+  .solo.room .options{grid-row:2;grid-column:2}
+  .decor select{height:34px;font-size:13px}
+  .solo.room footer button{min-height:34px}
+}
+@media(max-width:620px){
+  .camera button{display:none}
+  .solo .camera .picker{width:126px}
+  .solo .camera select{padding:0 20px 0 3px;font-size:13px}
+  .solo .camera .picker svg{right:4px;width:13px}
+  html:lang(ja) header{padding-inline:6px}
+  html:lang(ja) nav{gap:6px}
+  html:lang(ja) nav :is(button,a){padding:0 2px;font-size:13px}
+  .tools button{padding:0 7px}
+  .language{width:33px}
+}
+@media(max-width:480px){
+  :root{--top:90px}
+  header{grid-template-columns:1fr auto;grid-template-rows:48px 1fr;padding:0 10px}
+  .camera{grid-row:1;grid-column:1}
+  .camera .picker,.solo .camera .picker{width:138px}
+  .tools{grid-row:1;grid-column:2;gap:2px}
+  .tools button{padding:0 9px}
+  .tools svg{width:19px}
+  .language{width:37px}
+  nav{grid-row:2;grid-column:1/-1;gap:6vw}
+  nav :is(button,a),html:lang(ja) nav :is(button,a){font-size:14px;padding:0 6px;min-height:0}
+  html:lang(ja) nav{gap:4vw}
+  #player .picker{width:131px}
+  #player .picker select{font-size:13px}
+  .previews span{font-size:14px}
+}
+@media(max-width:375px){
+  .tools button{padding:0 7px}
+  .tools{gap:0}
+  .solo.room .decor{gap:8px}
+  .decor label{font-size:12px;gap:2px}
+  .decor select{font-size:12px;padding:0 15px 0 2px}
+  .decor .picker{width:82px}
+  .decor label+label .picker{width:120px}
+  .decor .picker svg{right:3px;width:12px}
+  #player .picker{width:112px}
+  #player .picker select{font-size:12px;padding-right:15px;padding-left:1px}
+  .switch{font-size:12px;gap:4px}
+  .switch i{width:30px}
+  .switch[aria-checked=true] i::after{transform:translateX(10px)}
+  .previews span{font-size:13px}
+}
+@media(max-height:500px) and (min-width:540px) and (max-width:740px){
+  .solo.room{--bottom:52px}
+  .solo.room footer{display:flex}
+  .solo.room .decor{gap:6px}
+  .decor label{font-size:12px}
+  .decor .picker{width:84px}
+  .decor label+label .picker{width:125px}
+  .decor select{font-size:12px;padding:0 16px 0 2px}
+  .decor .picker svg{right:4px;width:12px}
+  .solo.room footer button{font-size:12px;padding-inline:5px}
+}
 </style>
 </head>
 <body>
@@ -210,6 +309,7 @@ body.sitting #stick,body.sitting #dash,.clean #actions,.busy #actions{display:no
   <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
   <symbol id="hide" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 8h18M3 16h18"/></symbol>
   <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
   <symbol id="exit" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
@@ -236,7 +336,8 @@ body.sitting #stick,body.sitting #dash,.clean #actions,.busy #actions{display:no
     <button data-scene="garden">로열가든</button>
   </nav>
   <div class="tools">
-    <button id="overview" title="세 장면 모아보기" aria-label="세 장면 모아보기"><svg><use href="#grid"/></svg><span>모아보기</span></button>
+    <button id="overview" title="뷰어 모아보기" aria-label="뷰어 모아보기"><svg><use href="#grid"/></svg><span>모아보기</span></button>
+    <label class="language"><svg><use href="#globe"/></svg><select id="language" aria-label="언어 선택" title="언어 선택"><option lang="ko" value="ko">한국어</option><option lang="ja" value="ja">日本語</option></select></label>
     <button id="clean" title="메뉴 숨기기" aria-keyshortcuts="Escape" aria-label="메뉴 숨기기"><svg><use href="#hide"/></svg></button>
     <button id="fullscreen" title="전체 화면" aria-label="전체 화면"><svg><use href="#full"/></svg></button>
   </div>
@@ -276,14 +377,14 @@ body.sitting #stick,body.sitting #dash,.clean #actions,.busy #actions{display:no
 <dialog id="gallery" aria-labelledby="allTitle">
   <div class="row"><h2 id="allTitle">모아보기</h2><button id="back" title="닫기" aria-label="모아보기 닫기"><svg><use href="#close"/></svg></button></div>
   <div class="previews">
-    <button data-open="uniform"><img loading="lazy" src="./assets/preview-0.b78a7c29cd51.jpg" alt=""><span>교복<svg><use href="#next"/></svg></span></button>
-    <button data-open="room"><img loading="lazy" src="./assets/preview-1.66b460a22414.jpg" alt=""><span>아무의 방<svg><use href="#next"/></svg></span></button>
-    <button data-open="garden"><img loading="lazy" src="./assets/preview-2.a69de58559a6.jpg" alt=""><span>로열가든<svg><use href="#next"/></svg></span></button>
+    <a href="./" data-page="main"><img loading="lazy" src="./assets/preview-0.66b460a22414.jpg" alt=""><span>통합 뷰어<svg><use href="#next"/></svg></span></a>
+    <a href="./amu-room/" data-page="room"><img loading="lazy" src="./assets/preview-1.4a7a0d3e4d1f.jpg" alt=""><span>아무의 방 단독 뷰어<svg><use href="#next"/></svg></span></a>
+    <a href="./royal-garden/" data-page="garden"><img loading="lazy" src="./assets/preview-2.d47c7f55981f.jpg" alt=""><span>로열가든 단독 뷰어<svg><use href="#next"/></svg></span></a>
   </div>
 </dialog>
 <noscript>3D 장면을 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
 
-<script src="./assets/viewer.74690eacc61c.js"></script>
+<script src="./assets/viewer.398398243c38.js"></script>
 </body>
 </html>
 

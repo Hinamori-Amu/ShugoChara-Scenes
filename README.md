@@ -4,11 +4,13 @@
 
 《수호캐릭터!》의 비공식 팬 프로젝트입니다. 히나모리 아무를 직접 움직여 방과 로열가든을 둘러보거나 교복과 동작을 가까이서 볼 수 있습니다.
 
-**[아무와 함께 둘러보기](https://hinamori-amu.github.io/ShugoChara-Scenes/)** · [교복](https://hinamori-amu.github.io/ShugoChara-Scenes/#uniform) · [아무의 방](https://hinamori-amu.github.io/ShugoChara-Scenes/#room) · [로열가든](https://hinamori-amu.github.io/ShugoChara-Scenes/#garden)
+**[통합 뷰어](https://hinamori-amu.github.io/ShugoChara-Scenes/)** · [아무의 방 단독 뷰어](https://hinamori-amu.github.io/ShugoChara-Scenes/amu-room/) · [로열가든 단독 뷰어](https://hinamori-amu.github.io/ShugoChara-Scenes/royal-garden/)
+
+오른쪽 위 **모아보기**에서 세 뷰어를 오갈 수 있습니다. 지구본에서 한국어와 일본어를 선택하세요. 선택한 언어는 같은 브라우저에서 다른 뷰어로 이동하거나 새로고침해도 유지됩니다.
 
 ## 아무와 함께 둘러보기
 
-왼쪽 위에서 출발 위치를 고른 뒤 걸어 보세요. 방에서는 침대에 걸터앉거나 유리문을 열고 베란다로 나갈 수 있습니다. 로열가든에서는 원탁 의자에 앉아 차를 마실 수 있습니다.
+통합 뷰어의 상단 탭에서 [교복](https://hinamori-amu.github.io/ShugoChara-Scenes/#uniform), [아무의 방](https://hinamori-amu.github.io/ShugoChara-Scenes/#room), [로열가든](https://hinamori-amu.github.io/ShugoChara-Scenes/#garden)을 선택하세요. 왼쪽 위에서 출발 위치를 고른 뒤 걸어 보세요. 방에서는 침대에 걸터앉거나 유리문을 열고 베란다로 나갈 수 있습니다. 로열가든에서는 원탁 의자에 앉아 차를 마실 수 있습니다.
 
 | 조작 | 키보드와 마우스 | 터치 |
 | --- | --- | --- |
@@ -34,8 +36,6 @@
 | 확대와 축소 | 휠 돌리기 | 두 손가락 벌리기와 오므리기 |
 
 방에서는 낮과 밤, 이불의 정돈 상태, 원탁 위의 소품을 바꿀 수 있습니다. 상단에서 수호캐릭터의 집을 선택하면 집 안을 들여다볼 수 있습니다. 로열가든에서는 정문, 회랑, 원탁, 중앙 분수 등으로 시점을 옮기고 행사 장식을 켜거나 끌 수 있습니다.
-
-브라우저 기본 언어가 한국어이면 한국어로, 그 외에는 일본어로 열립니다. 오른쪽 위에서 언어를 바꾸면 새로고침 전까지 적용됩니다.
 
 ## 모델과 실행 방법
 

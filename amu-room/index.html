@@ -1,174 +1,377 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>아무의 방</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;height:100vh;height:100dvh;overflow:hidden;
- font:500 15px/1.4 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
- color:var(--ink);background:var(--paper);
- --ink:#382d31;--paper:#fffdf9;--muted:#695961;--line:#e7ddd8;--accent:#a1224d;--tint:#fbe3ea;
- --shadow:0 4px 20px #26111c33;--bar:60px;--edge:clamp(14px,2.2vw,36px)
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아무의 방</title>
+<style>*{box-sizing:border-box}
+:root{
+  --ink:#332a30;--muted:#655961;--accent:#a1264b;--soft:#f5f2f4;--line:#e7e1e4;
+  --edge:clamp(16px,2.35vw,42px);--top:66px;--bottom:74px;
+  color:var(--ink);font:500 15px/1.4 "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  word-break:keep-all;letter-spacing:-.025em
 }
-:lang(ja) body{font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif}
-body.night{color-scheme:dark;--ink:#fff8f1;--paper:#242333;--muted:#d5c9d1;--line:#474355;--accent:#ffafc7;--tint:#553245}
-button,select{font:inherit;cursor:pointer;border:0;background:transparent;color:inherit;white-space:nowrap;padding:0}
-button,nav,header,footer,section,[role=group],label,h1,aside,strong{display:flex;align-items:center}
-button{justify-content:center;min-height:38px;border-radius:8px}
-button:hover,select:hover{color:var(--accent);background:var(--tint)}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:var(--top) minmax(0,1fr) var(--bottom);background:white;overflow:hidden}
+[hidden],.symbols{display:none!important}
+h2{margin:0;font-size:18px;font-weight:700}
+button,select{border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;white-space:nowrap;min-width:0}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0 11px;min-height:42px;touch-action:manipulation}
+button:disabled,select:disabled{opacity:.45;cursor:default}
+@media(hover:hover){button:enabled:hover,select:enabled:hover{background-color:var(--soft)}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
-main{position:absolute;inset:0}
-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;pointer-events:none}
+header,footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--edge);position:relative;z-index:1}
+header{border-bottom:1px solid var(--line)}
+nav,.tools,.options,.camera,.panel,#player,.row,#light,.picker{display:flex;align-items:center}
+nav a,.previews a{color:inherit;text-decoration:none;border-radius:8px}
+nav a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+nav{height:100%;gap:clamp(16px,2.2vw,44px)}
+nav :is(button,a){height:100%;padding:0 8px;font-size:16px;font-weight:650;color:var(--muted);position:relative;border-radius:0}
+nav [aria-pressed=true],nav [aria-current=page],nav :is(button,a):hover{color:var(--accent);background:none}
+nav :is([aria-pressed=true],[aria-current=page])::after{content:"";height:3px;background:currentColor;position:absolute;inset:auto 0 -1px}
+.tools,.options{justify-self:end;gap:4px;font-size:14px}
+#overview{margin-right:7px}
+.tools svg{width:19px;height:19px}
+main{position:relative;min-width:0;overflow:hidden;background:#edeaf0}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
 canvas:active{cursor:grabbing}
-#status{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper);text-align:center;padding:24px}
-#status[hidden]{display:none}
-header{position:relative;z-index:1;background:var(--paper);height:var(--bar);padding:0 var(--edge);justify-content:space-between;box-shadow:0 1px 4px #25142817}
-h1{gap:10px;font:700 22px/1.2 "Batang","Yu Mincho","Songti SC",serif;letter-spacing:-.05em;margin:0;white-space:nowrap}
-
-nav{gap:clamp(12px,2.5vw,44px);height:100%}
-nav button{border-radius:0;height:100%;color:var(--muted);font-weight:600;padding:0 3px}
-nav button:hover{background:transparent}
-nav [aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
-label{gap:7px;font-size:14px;color:var(--muted)}
-select{background:var(--paper);min-height:36px}
-aside,footer,#focus{background:var(--paper);box-shadow:var(--shadow);position:absolute;border-radius:14px}
-aside,#focus{right:var(--edge);padding:3px;border-radius:12px}
-aside{top:50%;transform:translateY(-50%);flex-direction:column}
-aside button,#focus{width:40px;height:40px}
-#focus{top:calc(var(--bar) + 18px);width:46px;height:46px}
-#reset{margin-top:5px}
-#reset:before{content:"";position:absolute;width:25px;height:1px;background:var(--line);transform:translateY(-23px)}
-#focus svg+svg,.clean header,.clean aside,.clean footer,.clean #focus svg:first-child{display:none}
-.clean #focus{top:15px;opacity:.72}
-.clean #focus:hover{opacity:1}
-.clean #focus svg+svg{display:block}
-footer{bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:10px 14px;gap:18px;font-size:14px;white-space:nowrap}
-section{gap:10px}
-section+section{border-left:1px solid var(--line);padding-left:18px}
-strong{color:var(--muted);font-weight:600;gap:6px;font-size:13px}
-[role=group]{gap:2px}
-section button{padding:0 11px;font-weight:600}
-section [aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.panel{position:absolute;padding:3px;background:white;box-shadow:0 3px 15px #28202c26;border-radius:12px}
+.camera{justify-self:start;font-size:14px;font-weight:600;gap:2px}
+.camera button{width:36px;padding:0;color:var(--muted)}
+.camera .picker{border-radius:9px;background:var(--soft)}
+.camera .picker select{height:38px}
+.picker{position:relative}
+.picker select{height:42px;appearance:none;padding:0 27px 0 9px;text-align:center;width:100%;font-weight:600}
+.picker svg{position:absolute;right:9px;width:15px;height:15px}
+.camera .picker{width:136px}
+.zoom{right:var(--edge);top:50%;transform:translateY(-50%);flex-direction:column}
+#home{position:relative;margin-top:5px}
+#home::before{content:"";position:absolute;inset:-3px 7px auto;border-top:1px solid var(--line)}
+#status{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;background:#f6f4f6;color:var(--muted);padding:24px;text-align:center}
+#retry{color:var(--accent);background:white}
+footer{border-top:1px solid var(--line);font-size:14px}
+.switch{justify-self:start;gap:9px;font-weight:600}
+kbd{border:1px solid var(--line);border-bottom-width:2px;padding:3px 5px;font:600 12px/1.25 "Segoe UI",sans-serif;border-radius:5px;min-width:23px;text-align:center}
+#stick,#dash{display:none}
+@media (pointer:coarse),(max-width:760px){
+  body.explore:not(.clean,.busy) #stick{display:grid;place-items:center;position:absolute;bottom:24px;left:24px;width:100px;height:100px;background:#42354155;border:1px solid #ffffff9c;border-radius:50%;touch-action:none}
+  #stick i{width:42px;height:42px;background:white;box-shadow:0 2px 8px #2d132533;border-radius:50%}
+  body.explore:not(.clean,.busy) #dash{display:flex;position:absolute;right:16px;bottom:26px;background:white;box-shadow:0 2px 8px #2d132533;font-size:14px;padding:0 16px}
+  body.explore:not(.clean,.busy) #dash[aria-pressed=true]{color:white;background:var(--accent)}
+}
+.switch i{width:34px;height:20px;background:#b0a9ad;border-radius:20px;padding:3px;display:block}
+.switch i::after{content:"";width:14px;height:14px;background:white;border-radius:50%;display:block}
+.switch[aria-checked=true] i{background:var(--accent)}
+.switch[aria-checked=true] i::after{transform:translateX(14px)}
+#player{grid-column:2;gap:10px}
+#player .picker{width:166px}
+#playback{width:42px;background:var(--accent);color:white;border-radius:50%}
+#playback:enabled:hover{background:#84163b}
+#replay{color:var(--muted)}
+#light{gap:2px;padding:3px;border-radius:10px;background:var(--soft)}
+#light button{gap:6px;min-height:36px;color:var(--muted);font-weight:600}
+#light [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #30253020}
+#light svg{width:17px;height:17px}
+.options{grid-column:3;gap:16px}
+.row{justify-content:space-between}
+.row button{margin-right:-9px}
+#gallery{width:min(1280px,93vw);padding:16px 24px 18px;border:0;border-radius:16px;color:inherit;max-height:94dvh}
+#gallery::backdrop{background:#1b1019a8}
+#gallery .row{margin-bottom:12px}
+.previews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.previews a{display:block;padding:0;text-align:left;font-weight:650;font-size:16px}
+.previews img{display:block;width:100%;height:clamp(160px,47vh,36vw);object-fit:cover;border-radius:8px}
+.previews span{display:flex;align-items:center;justify-content:space-between;padding:13px 8px 9px}
+.previews a:hover,.previews a[aria-current]{color:var(--accent);background:var(--soft)}
+body.clean{grid-template-rows:1fr}
+.clean header,.clean footer,.clean .panel{display:none}
+body.busy footer,body.busy .panel{visibility:hidden}
+@media(max-width:880px){
+  :root{--top:58px;--bottom:66px}
+  #overview span{display:none}
+  .tools,.options{gap:2px}
+  #overview{margin:0}
+  #player{gap:3px}
+  nav{gap:12px}
+  nav :is(button,a){font-size:15px}
+}
+@media(max-width:710px){
+  :root{--edge:12px;--top:54px;--bottom:calc(58px + env(safe-area-inset-bottom))}
+  header{grid-template-columns:auto 1fr auto;padding:0 8px}
+  nav{justify-self:center}
+  nav{gap:8px}
+  nav :is(button,a){padding:0 5px;font-size:14px}
+  .tools button{padding:0 9px;min-height:40px}
+  .camera .picker{width:108px}
+  .camera button{width:30px}
+  .zoom{padding:2px}
+  .panel button{padding:0 9px;min-height:39px}
+  .picker select{height:39px}
+  footer{display:flex;justify-content:space-between;gap:8px;padding-bottom:env(safe-area-inset-bottom)}
+  #player{gap:4px}
+  #player .picker{width:148px}
+  .options{gap:4px}
+  #playback{width:38px;min-height:38px}
+  #light button{padding:0 9px}
+  #gallery{padding:10px 16px}
+  .previews{grid-template-columns:1fr;gap:10px}
+  .previews a{display:flex;justify-content:flex-start;gap:16px}
+  .previews img{width:48%;height:22dvh;object-fit:cover}
+  .previews span{flex:1;font-size:15px}
+}
+@media(max-width:560px){
+  .camera button{display:none}
+  .camera .picker{width:clamp(92px,25vw,124px)}
+  .camera .picker select{height:36px;padding:0 21px 0 5px;font-size:13px}
+  .camera .picker svg{right:5px;width:13px}
+  nav{gap:clamp(5px,10vw - 27px,12px)}
+  nav :is(button,a){padding:0 3px}
+  .tools button{padding:0 6px}
+  .switch{padding:0 5px}
+  #player .picker{width:clamp(106px,32vw,148px)}
+  #player .picker select{padding-left:4px;padding-right:20px}
+  #player .picker svg{right:4px}
+  #replay{padding:0 7px}
+  #light svg,#rotate svg{display:none}
+}
+@media(max-width:390px){
+  header{padding:0 5px}
+  nav :is(button,a){padding:0 2px;font-size:13px}
+  .tools button{padding:0 6px}
+  .tools{gap:0}
+  #light button{padding:0 7px}
+  .previews a{gap:4px}
+}
+@media(max-height:500px) and (min-width:540px){
+  :root{--top:45px;--bottom:50px;--edge:10px}
+  header{grid-template-columns:auto 1fr auto}
+  nav{justify-self:center}
+  .camera .picker select{height:34px}
+  nav{gap:12px}
+  footer{padding:0 12px}
+  #player{gap:1px}
+  #player .picker{width:137px}
+  #light svg,#rotate svg{display:none}
+  .zoom{top:6px;transform:none}
+  .panel button{min-height:34px}
+  body.explore:not(.clean,.busy) #stick{left:12px;bottom:10px;width:84px;height:84px}
+  body.explore:not(.clean,.busy) #dash{bottom:8px;min-height:34px}
+  #playback{width:34px;min-height:34px}
+  #light button{min-height:32px}
+  .options{gap:2px}
+  .previews{grid-template-columns:repeat(3,1fr);gap:10px}
+  .previews a{display:block}
+  .previews img{width:100%;height:48dvh}
+  .previews span{padding:6px}
+  #gallery{padding:8px 16px}
+  #gallery .row{margin-bottom:4px}
+}
+@media(max-height:310px) and (min-width:540px){
+  .zoom{flex-direction:row}
+  #home{margin-top:0}
+  #home::before{display:none}
+}
+@media(max-width:355px){
+  .camera .picker{width:80px}
+  .camera .picker select{font-size:12px;padding:0 15px 0 2px}
+  .camera .picker svg{right:3px;width:11px}
+  .tools button{padding:0 4px}
+  .tools svg{width:17px}
+  footer{padding-inline:7px;gap:3px;font-size:13px}
+  .switch{gap:5px}
+  #light button{padding:0 6px}
+  #player .picker{width:105px}
+  #player{gap:1px}
+}
+#actions{position:absolute;right:var(--edge);top:var(--edge);display:flex;gap:8px}
+#actions button{padding:0 16px 0 12px;min-height:48px;background:white;box-shadow:0 3px 15px #28202c26;border-radius:12px;font-size:14px;font-weight:650}
+#actions kbd{color:white;background:var(--accent);border:0;font-size:14px;min-width:25px;padding:4px}
+#actions button:hover{color:var(--accent)}
+#seatStatus{font-weight:600;min-width:108px;text-align:center}
+body.sitting #stick,body.sitting #dash,.clean #actions,.busy #actions{display:none!important}
+@media(max-width:560px),(max-height:500px){
+  #actions{right:auto;left:var(--edge);top:var(--edge)}
+  #actions button{min-height:40px;font-size:13px;padding:0 12px}
+  #actions kbd{font-size:12px;min-width:22px}
+}
+@media(max-width:500px) and (min-height:501px){
+  #actions{top:auto;bottom:142px}
+}
+@media(max-width:500px) and (min-height:501px) and (pointer:coarse){
+  #actions{left:8px;bottom:112px}
+  #actions button{padding:0 8px}
+  #actions kbd{display:none}
+  body.explore:not(.clean,.busy) #stick{left:10px;bottom:10px;width:92px;height:92px}
+}
+.language{position:relative;display:inline-flex;align-items:center;border-radius:8px;height:42px}
+.language svg{position:absolute;left:9px;z-index:1}
+.language select{appearance:none;padding:0 10px 0 34px;height:100%;font-weight:600}
+.switch[aria-checked=true] i{flex:none}
+.solo .camera .picker{width:164px}
+.solo .decor{grid-column:2;display:flex;align-items:center;gap:22px}
+.decor label{display:flex;align-items:center;gap:6px;font-weight:600}
+.decor .picker{background:var(--soft);border-radius:9px;width:110px}
+.decor label+label .picker{width:158px}
+.decor select{height:38px}
+html:lang(ja){font-family:"Yu Gothic UI","Meiryo","Hiragino Sans",sans-serif}
+html:lang(ja) .previews span{line-height:1.5;word-break:normal;text-wrap:balance}
+.previews span svg{flex:none}
 @media(max-width:1000px){
- nav{gap:10px;font-size:14px}
- footer{gap:10px;padding:8px 10px}
- section+section{padding-left:10px}
- section{gap:5px}
- section button{padding:0 7px;font-size:13px}
- strong svg{display:none}
+  .language{width:40px;justify-content:center}
+  .language svg{left:auto}
+  .language select{width:100%;padding:0;color:transparent}
+  .language option{color:var(--ink)}
+  #overview span{display:none}
+  #overview{margin:0}
+  .solo .camera .picker{width:148px}
 }
-@media(max-width:800px){
- body{--bar:89px}
- header{flex-wrap:wrap}
- h1{font-size:18px;margin-block:11px}
- 
- nav{order:1;width:100%;justify-content:space-between;height:45px;gap:0}
- footer{display:grid;grid-template-columns:auto auto;gap:4px 12px;padding:6px 12px;bottom:max(12px,env(safe-area-inset-bottom))}
- section{justify-content:center}
- section:last-child{grid-column:1/-1;padding:4px 0 0;border:0;border-top:1px solid var(--line)}
- section button{padding:0 9px}
- #focus{top:calc(var(--bar) + 10px)}
+@media(max-width:880px){
+  .solo .decor{gap:12px}
+  .decor label{gap:4px}
+  .decor .picker{width:97px}
+  .decor label+label .picker{width:146px}
+  .solo .camera .picker{width:144px}
+  html:lang(ja) nav{gap:10px}
+  html:lang(ja) nav :is(button,a){padding:0 4px}
 }
-@media(max-width:500px){
- body{--bar:122px;--edge:10px}
- nav{display:grid;height:78px;grid-template-columns:repeat(3,1fr);font-size:13px}
- nav button{padding:0}
- footer{width:calc(100% - 20px);max-width:370px;gap:3px 6px;padding:5px}
- section{gap:4px}
- section+section{padding-left:6px}
- section button{padding:0 6px}
- strong{font-size:12px}
- aside button{width:35px}
- #focus{height:41px;width:41px}
+@media(max-width:740px){
+  .language{width:36px}
+  .solo .camera .picker{width:144px}
+  .solo .camera button{width:27px}
+  .solo.room{--bottom:100px}
+  .solo.room footer{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0}
+  .solo.room .decor{grid-row:1;grid-column:1/-1;justify-self:center;gap:18px}
+  .solo.room #illustration{grid-row:2;grid-column:1}
+  .solo.room .options{grid-row:2;grid-column:2}
+  .decor select{height:34px;font-size:13px}
+  .solo.room footer button{min-height:34px}
 }
-@media(max-width:360px){
- nav button,section button{font-size:12px;padding:0 3px}
+@media(max-width:620px){
+  .camera button{display:none}
+  .solo .camera .picker{width:126px}
+  .solo .camera select{padding:0 20px 0 3px;font-size:13px}
+  .solo .camera .picker svg{right:4px;width:13px}
+  html:lang(ja) header{padding-inline:6px}
+  html:lang(ja) nav{gap:6px}
+  html:lang(ja) nav :is(button,a){padding:0 2px;font-size:13px}
+  .tools button{padding:0 7px}
+  .language{width:33px}
 }
-@media(max-height:510px) and (min-width:530px){
- body{--bar:42px;--edge:9px}
- header{flex-wrap:nowrap}
- h1,strong{display:none}
- nav{order:0;width:auto;flex:1;justify-content:space-evenly;font-size:12px;height:100%}
- label svg{display:none}
- footer{display:flex;gap:6px;padding:3px 6px;bottom:6px}
- section:last-child{border-top:0;border-left:1px solid var(--line);padding:0 0 0 6px}
- section button{font-size:12px;min-height:32px;padding:0 5px}
- #focus{top:48px;width:36px;height:36px}
- aside button{height:32px;min-height:32px;width:30px}
- #reset:before{transform:translateY(-19px)}
+@media(max-width:480px){
+  :root{--top:90px}
+  header{grid-template-columns:1fr auto;grid-template-rows:48px 1fr;padding:0 10px}
+  .camera{grid-row:1;grid-column:1}
+  .camera .picker,.solo .camera .picker{width:138px}
+  .tools{grid-row:1;grid-column:2;gap:2px}
+  .tools button{padding:0 9px}
+  .tools svg{width:19px}
+  .language{width:37px}
+  nav{grid-row:2;grid-column:1/-1;gap:6vw}
+  nav :is(button,a),html:lang(ja) nav :is(button,a){font-size:14px;padding:0 6px;min-height:0}
+  html:lang(ja) nav{gap:4vw}
+  #player .picker{width:131px}
+  #player .picker select{font-size:13px}
+  .previews span{font-size:14px}
 }
-@media(max-height:400px) and (min-width:530px){
- aside{top:52%}
+@media(max-width:375px){
+  .tools button{padding:0 7px}
+  .tools{gap:0}
+  .solo.room .decor{gap:8px}
+  .decor label{font-size:12px;gap:2px}
+  .decor select{font-size:12px;padding:0 15px 0 2px}
+  .decor .picker{width:82px}
+  .decor label+label .picker{width:120px}
+  .decor .picker svg{right:3px;width:12px}
+  #player .picker{width:112px}
+  #player .picker select{font-size:12px;padding-right:15px;padding-left:1px}
+  .switch{font-size:12px;gap:4px}
+  .switch i{width:30px}
+  .switch[aria-checked=true] i::after{transform:translateX(10px)}
+  .previews span{font-size:13px}
 }
-@media(max-height:350px){
- aside{top:55%}
+@media(max-height:500px) and (min-width:540px) and (max-width:740px){
+  .solo.room{--bottom:52px}
+  .solo.room footer{display:flex}
+  .solo.room .decor{gap:6px}
+  .decor label{font-size:12px}
+  .decor .picker{width:84px}
+  .decor label+label .picker{width:125px}
+  .decor select{font-size:12px;padding:0 16px 0 2px}
+  .decor .picker svg{right:4px;width:12px}
+  .solo.room footer button{font-size:12px;padding-inline:5px}
 }
-#art{position:absolute;top:calc(var(--bar) + 18px);left:var(--edge);background:var(--paper);padding:4px;gap:2px;box-shadow:var(--shadow);border-radius:12px;font-size:14px}
-.clean #art{display:none}
-@media(max-width:800px){#art{top:calc(var(--bar) + 10px)}}
-@media(max-width:500px){#art button{min-height:34px;padding:0 8px}}
-@media(max-height:510px) and (min-width:530px){#art{top:48px;padding:2px}}
 </style>
-<header><h1>아무의 방</h1><nav aria-label="시점" data-key="view"><button data-id="room">방 전체</button><button data-id="bed">침대</button><button data-id="table">원탁</button><button data-id="desk">책상</button><button data-id="rail">베란다</button><button data-id="inside">수호캐릭터의 집</button></nav><label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12ZM2 12H22M12 2Q4 12 12 22Q20 12 12 2Z"/></svg><select id="language" aria-label="언어 선택"><option value="ko" lang="ko">한국어</option><option value="ja" lang="ja">日本語</option></select></label></header>
-<main><canvas aria-label="아무의 방 3D 보기"></canvas><button id="focus" aria-label="메뉴 숨기기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H9V3M15 3V9H21M21 15H15V21M9 21V15H3"/></svg></button><aside><button id="minus" aria-label="축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19"/></svg></button><button id="plus" aria-label="확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M12 5V19"/></svg></button><button id="reset" aria-label="시점 초기화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11A9 9 0 1 1 5 18M3 4V11H10"/></svg></button></aside><div id="status" role="status">방을 불러오는 중입니다</div></main>
-<section role="group" aria-label="화면 효과" data-key="art" id="art"><button data-id="original">원본</button><button data-id="anime">애니메이션</button></section>
+</head>
+<body class="solo room">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="hide" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 8h18M3 16h18"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+  <symbol id="exit" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.5 7.3"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="spin" viewBox="0 0 24 24"><path d="M10 19c-5-.6-8-2.8-8-6s4.3-6 10-6 10 2.8 10 6c0 2.3-1.7 4.2-5 5.3M9 4l3 3-3 3"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+<header>
+  <div class="camera" role="group" aria-label="장소와 시점">
+    <button id="previous" title="이전 시점" aria-label="이전 시점"><svg><use href="#prev"/></svg></button>
+    <label class="picker"><select id="view" aria-label="시점"></select><svg><use href="#down"/></svg></label>
+    <button id="following" title="다음 시점" aria-label="다음 시점"><svg><use href="#next"/></svg></button>
+  </div>
+  <nav aria-label="배경 선택"><a href="../amu-room/" data-page="room">아무의 방</a><a href="../royal-garden/" data-page="garden">로열가든</a></nav>
+  <div class="tools">
+    <button id="overview" title="뷰어 모아보기" aria-label="뷰어 모아보기"><svg><use href="#grid"/></svg><span>모아보기</span></button>
+    <label class="language"><svg><use href="#globe"/></svg><select id="language" aria-label="언어 선택" title="언어 선택"><option lang="ko" value="ko">한국어</option><option lang="ja" value="ja">日本語</option></select></label>
+    <button id="clean" title="메뉴 숨기기" aria-keyshortcuts="Escape" aria-label="메뉴 숨기기"><svg><use href="#hide"/></svg></button>
+    <button id="fullscreen" title="전체 화면" aria-label="전체 화면"><svg><use href="#full"/></svg></button>
+  </div>
+</header>
+<main>
+  <canvas aria-label="3D 장면" tabindex="0"></canvas>
+  <div class="zoom panel" role="group" aria-label="화면 조작">
+    <button id="near" title="확대" aria-label="확대"><svg><use href="#plus"/></svg></button>
+    <button id="far" title="축소" aria-label="축소"><svg><use href="#minus"/></svg></button>
+    <button id="home" title="시점 복원" aria-keyshortcuts="R" aria-label="시점 복원"><svg><use href="#reset"/></svg></button>
+  </div>
+  <div id="status" role="status"><span>장면을 준비하고 있습니다.</span><button id="retry" hidden>다시 열기</button></div>
+</main>
 <footer>
-<section><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12ZM12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5"/></svg><span>시간</span></strong><div role="group" aria-label="시간" data-key="light"><button data-id="day">낮</button><button data-id="night">밤</button></div></section>
-<section><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V14Q2 11 5 11H19Q22 11 22 14V19M2 16H22M4 11V7Q4 5 6 5H18Q20 5 20 7V11M12 7V11"/></svg><span>이불</span></strong><div role="group" aria-label="이불" data-key="quilt"><button data-id="tidy">정돈</button><button data-id="loose">흐트러짐</button></div></section>
-<section><strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8A10 4 0 1 1 2 8A10 4 0 1 1 22 8ZM12 12V20M7 20H17"/></svg><span>원탁</span></strong><div role="group" aria-label="원탁" data-key="top"><button data-id="empty">비움</button><button data-id="tea">티세트</button><button data-id="house">수호캐릭터의 집</button></div></section>
+<button id="illustration" class="switch" role="switch" aria-checked="true">애니메이션<i></i></button>
+<div class="decor">
+<label>이불<span class="picker"><select id="quilt"><option value="tidy">정돈</option><option value="loose">흐트러짐</option></select><svg><use href="#down"/></svg></span></label>
+<label>원탁<span class="picker"><select id="top"><option value="empty">비움</option><option value="tea">티세트</option><option value="house" selected>수호캐릭터의 집</option></select><svg><use href="#down"/></svg></span></label>
+</div>
+<div class="options">    <div id="light" role="group" aria-label="시간대">
+      <button data-light="day" aria-pressed="true"><svg><use href="#sun"/></svg>낮</button>
+      <button data-light="night" aria-pressed="false"><svg><use href="#moon"/></svg>밤</button>
+    </div>
+</div>
 </footer>
-<script>
-{
- const language=document.querySelector('#language')
- const labels={
-   title:'あむの部屋',reset:'視点を戻す',
-   art:'画面効果',original:'オリジナル',anime:'アニメ調',
-   room:'部屋全体',bed:'ベッド',table:'丸テーブル',desk:'勉強机',rail:'ベランダ',inside:'しゅごキャラの家',
-   day:'昼',night:'夜',tidy:'整える',loose:'崩す',empty:'何もなし',tea:'ティーセット',house:'しゅごキャラの家',
-   light:'時間帯',quilt:'布団',top:'丸テーブル',view:'視点',language:'言語を選択',canvas:'あむの部屋の3Dビュー',minus:'縮小',plus:'拡大',
-   status:'部屋を読み込んでいます'
- }
- const updates=[]
- function bind(el,key,aria=false){
-   const ko=aria?el.getAttribute('aria-label'):el.textContent
-   updates.push(ja=>{
-     const value=ja?labels[key]:ko
-     if(aria)el.setAttribute('aria-label',value)
-     else el.textContent=value
-   })
- }
- for(const el of document.querySelectorAll('[data-id]'))bind(el,el.dataset.id)
- for(const el of document.querySelectorAll('[data-key]')){
-   bind(el,el.dataset.key,true)
-   if(el.matches('footer [role=group]'))bind(el.previousElementSibling.lastElementChild,el.dataset.key)
- }
- for(const el of document.querySelectorAll('title,h1,#status'))bind(el,el.id||'title')
- for(const el of document.querySelectorAll('canvas,#language,#plus,#minus,#reset'))bind(el,el.id||'canvas',true)
- const focusButton=document.querySelector('#focus')
- function updateTools(){
-   const ja=language.value==='ja'
-   const hidden=document.body.classList.contains('clean')
-   focusButton.setAttribute('aria-label',hidden?(ja?'メニューを表示':'메뉴 표시'):(ja?'メニューを隠す':'메뉴 숨기기'))
-   for(const el of document.querySelectorAll('main button'))el.title=el.getAttribute('aria-label')
- }
- focusButton.onclick=()=>{document.body.classList.toggle('clean');updateTools()}
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&document.body.classList.contains('clean'))focusButton.click()
- })
- function translate(){
-   document.documentElement.lang=language.value
-   for(const update of updates)update(language.value==='ja')
-   updateTools()
-   if(document.body.dataset.failed)document.querySelector('#status').textContent=language.value==='ja'
-     ?'3D画面を表示できません。WebGL 2対応ブラウザーでハードウェアアクセラレーションを確認してください。'
-     :'3D 화면을 열 수 없습니다. WebGL 2를 지원하는 브라우저에서 하드웨어 가속을 확인해 주세요.'
- }
- language.value=/^ko(?:-|$)/i.test(navigator.language||'')?'ko':'ja'
- language.addEventListener('change',translate)
- document.addEventListener('viewer-error',translate)
- translate()
-}
-</script>
-<script src="../assets/amu-room.846af26feca6.js"></script></html>
+<dialog id="gallery" aria-labelledby="allTitle">
+  <div class="row"><h2 id="allTitle">모아보기</h2><button id="back" title="닫기" aria-label="모아보기 닫기"><svg><use href="#close"/></svg></button></div>
+  <div class="previews">
+    <a href="../" data-page="main"><img loading="lazy" src="../assets/preview-0.66b460a22414.jpg" alt=""><span>통합 뷰어<svg><use href="#next"/></svg></span></a>
+    <a href="../amu-room/" data-page="room"><img loading="lazy" src="../assets/preview-1.4a7a0d3e4d1f.jpg" alt=""><span>아무의 방 단독 뷰어<svg><use href="#next"/></svg></span></a>
+    <a href="../royal-garden/" data-page="garden"><img loading="lazy" src="../assets/preview-2.d47c7f55981f.jpg" alt=""><span>로열가든 단독 뷰어<svg><use href="#next"/></svg></span></a>
+  </div>
+</dialog>
+<noscript>3D 장면을 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+
+<script src="../assets/amu-room.d8dc7c703180.js"></script>
+</body>
+</html>
 
 <!--
 The MIT License
