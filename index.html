@@ -1,8 +1,313 @@
 <!doctype html>
 <html lang="ko">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0;url=./amu-room/">
-<title>수호캐릭터! · 3D 배경</title>
-<a href="./amu-room/">아무의 방 · <span lang="ja">あむの部屋</span></a>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아무와 함께 둘러보기</title>
+<style>*{box-sizing:border-box}
+:root{
+  --ink:#332a30;--muted:#655961;--accent:#a1264b;--soft:#f5f2f4;--line:#e7e1e4;
+  --edge:clamp(16px,2.35vw,42px);--top:66px;--bottom:74px;
+  color:var(--ink);font:500 15px/1.4 "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  word-break:keep-all;letter-spacing:-.025em
+}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:var(--top) minmax(0,1fr) var(--bottom);background:white;overflow:hidden}
+[hidden],.symbols{display:none!important}
+h2{margin:0;font-size:18px;font-weight:700}
+button,select{border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;white-space:nowrap;min-width:0}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:0 11px;min-height:42px;touch-action:manipulation}
+button:disabled,select:disabled{opacity:.45;cursor:default}
+@media(hover:hover){button:enabled:hover,select:enabled:hover{background-color:var(--soft)}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;pointer-events:none}
+header,footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--edge);position:relative;z-index:1}
+header{border-bottom:1px solid var(--line)}
+nav,.tools,.options,.camera,.panel,#player,.row,#light,.picker{display:flex;align-items:center}
+nav{height:100%;gap:clamp(16px,2.2vw,44px)}
+nav button{height:100%;padding:0 8px;font-size:16px;font-weight:650;color:var(--muted);position:relative;border-radius:0}
+nav button[aria-pressed=true],nav button:enabled:hover{color:var(--accent);background:none}
+nav button[aria-pressed=true]::after{content:"";height:3px;background:currentColor;position:absolute;inset:auto 0 -1px}
+.tools,.options{justify-self:end;gap:4px;font-size:14px}
+#overview{margin-right:7px}
+.tools svg{width:19px;height:19px}
+main{position:relative;min-width:0;overflow:hidden;background:#edeaf0}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+.panel{position:absolute;padding:3px;background:white;box-shadow:0 3px 15px #28202c26;border-radius:12px}
+.camera{justify-self:start;font-size:14px;font-weight:600;gap:2px}
+.camera button{width:36px;padding:0;color:var(--muted)}
+.camera .picker{border-radius:9px;background:var(--soft)}
+.camera .picker select{height:38px}
+.picker{position:relative}
+.picker select{height:42px;appearance:none;padding:0 27px 0 9px;text-align:center;width:100%;font-weight:600}
+.picker svg{position:absolute;right:9px;width:15px;height:15px}
+.camera .picker{width:136px}
+.zoom{right:var(--edge);top:50%;transform:translateY(-50%);flex-direction:column}
+#home{position:relative;margin-top:5px}
+#home::before{content:"";position:absolute;inset:-3px 7px auto;border-top:1px solid var(--line)}
+#status{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;background:#f6f4f6;color:var(--muted);padding:24px;text-align:center}
+#retry{color:var(--accent);background:white}
+footer{border-top:1px solid var(--line);font-size:14px}
+.switch{justify-self:start;gap:9px;font-weight:600}
+kbd{border:1px solid var(--line);border-bottom-width:2px;padding:3px 5px;font:600 12px/1.25 "Segoe UI",sans-serif;border-radius:5px;min-width:23px;text-align:center}
+#stick,#dash{display:none}
+@media (pointer:coarse),(max-width:760px){
+  body.explore:not(.clean,.busy) #stick{display:grid;place-items:center;position:absolute;bottom:24px;left:24px;width:100px;height:100px;background:#42354155;border:1px solid #ffffff9c;border-radius:50%;touch-action:none}
+  #stick i{width:42px;height:42px;background:white;box-shadow:0 2px 8px #2d132533;border-radius:50%}
+  body.explore:not(.clean,.busy) #dash{display:flex;position:absolute;right:16px;bottom:26px;background:white;box-shadow:0 2px 8px #2d132533;font-size:14px;padding:0 16px}
+  body.explore:not(.clean,.busy) #dash[aria-pressed=true]{color:white;background:var(--accent)}
+}
+.switch i{width:34px;height:20px;background:#b0a9ad;border-radius:20px;padding:3px;display:block}
+.switch i::after{content:"";width:14px;height:14px;background:white;border-radius:50%;display:block}
+.switch[aria-checked=true] i{background:var(--accent)}
+.switch[aria-checked=true] i::after{transform:translateX(14px)}
+#player{grid-column:2;gap:10px}
+#player .picker{width:166px}
+#playback{width:42px;background:var(--accent);color:white;border-radius:50%}
+#playback:enabled:hover{background:#84163b}
+#replay{color:var(--muted)}
+#light{gap:2px;padding:3px;border-radius:10px;background:var(--soft)}
+#light button{gap:6px;min-height:36px;color:var(--muted);font-weight:600}
+#light [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #30253020}
+#light svg{width:17px;height:17px}
+.options{grid-column:3;gap:16px}
+.row{justify-content:space-between}
+.row button{margin-right:-9px}
+#gallery{width:min(1280px,93vw);padding:16px 24px 18px;border:0;border-radius:16px;color:inherit;max-height:94dvh}
+#gallery::backdrop{background:#1b1019a8}
+#gallery .row{margin-bottom:12px}
+.previews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.previews button{display:block;padding:0;text-align:left;font-weight:650;font-size:16px}
+.previews img{display:block;width:100%;height:clamp(160px,47vh,36vw);object-fit:cover;border-radius:8px}
+.previews span{display:flex;align-items:center;justify-content:space-between;padding:13px 8px 9px}
+.previews button:hover{color:var(--accent)}
+body.clean{grid-template-rows:1fr}
+.clean header,.clean footer,.clean .panel{display:none}
+body.busy footer,body.busy .panel{visibility:hidden}
+@media(max-width:880px){
+  :root{--top:58px;--bottom:66px}
+  #overview span{display:none}
+  .tools,.options{gap:2px}
+  #overview{margin:0}
+  #player{gap:3px}
+  nav{gap:12px}
+  nav button{font-size:15px}
+}
+@media(max-width:710px){
+  :root{--edge:12px;--top:54px;--bottom:calc(58px + env(safe-area-inset-bottom))}
+  header{grid-template-columns:auto 1fr auto;padding:0 8px}
+  nav{justify-self:center}
+  nav{gap:8px}
+  nav button{padding:0 5px;font-size:14px}
+  .tools button{padding:0 9px;min-height:40px}
+  .camera .picker{width:108px}
+  .camera button{width:30px}
+  .zoom{padding:2px}
+  .panel button{padding:0 9px;min-height:39px}
+  .picker select{height:39px}
+  footer{display:flex;justify-content:space-between;gap:8px;padding-bottom:env(safe-area-inset-bottom)}
+  #player{gap:4px}
+  #player .picker{width:148px}
+  .options{gap:4px}
+  #playback{width:38px;min-height:38px}
+  #light button{padding:0 9px}
+  #gallery{padding:10px 16px}
+  .previews{grid-template-columns:1fr;gap:10px}
+  .previews button{display:flex;justify-content:flex-start;gap:16px}
+  .previews img{width:48%;height:22dvh;object-fit:cover}
+  .previews span{flex:1;font-size:15px}
+}
+@media(max-width:560px){
+  .camera button{display:none}
+  .camera .picker{width:clamp(92px,25vw,124px)}
+  .camera .picker select{height:36px;padding:0 21px 0 5px;font-size:13px}
+  .camera .picker svg{right:5px;width:13px}
+  nav{gap:clamp(5px,10vw - 27px,12px)}
+  nav button{padding:0 3px}
+  .tools button{padding:0 6px}
+  .switch{padding:0 5px}
+  #player .picker{width:clamp(106px,32vw,148px)}
+  #player .picker select{padding-left:4px;padding-right:20px}
+  #player .picker svg{right:4px}
+  #replay{padding:0 7px}
+  #light svg,#rotate svg{display:none}
+}
+@media(max-width:390px){
+  header{padding:0 5px}
+  nav button{padding:0 2px;font-size:13px}
+  .tools button{padding:0 6px}
+  .tools{gap:0}
+  #light button{padding:0 7px}
+  .previews button{gap:4px}
+}
+@media(max-height:500px) and (min-width:540px){
+  :root{--top:45px;--bottom:50px;--edge:10px}
+  header{grid-template-columns:auto 1fr auto}
+  nav{justify-self:center}
+  .camera .picker select{height:34px}
+  nav{gap:12px}
+  footer{padding:0 12px}
+  #player{gap:1px}
+  #player .picker{width:137px}
+  #light svg,#rotate svg{display:none}
+  .zoom{top:6px;transform:none}
+  .panel button{min-height:34px}
+  body.explore:not(.clean,.busy) #stick{left:12px;bottom:10px;width:84px;height:84px}
+  body.explore:not(.clean,.busy) #dash{bottom:8px;min-height:34px}
+  #playback{width:34px;min-height:34px}
+  #light button{min-height:32px}
+  .options{gap:2px}
+  .previews{grid-template-columns:repeat(3,1fr);gap:10px}
+  .previews button{display:block}
+  .previews img{width:100%;height:48dvh}
+  .previews span{padding:6px}
+  #gallery{padding:8px 16px}
+  #gallery .row{margin-bottom:4px}
+}
+@media(max-height:310px) and (min-width:540px){
+  .zoom{flex-direction:row}
+  #home{margin-top:0}
+  #home::before{display:none}
+}
+@media(max-width:355px){
+  .camera .picker{width:80px}
+  .camera .picker select{font-size:12px;padding:0 15px 0 2px}
+  .camera .picker svg{right:3px;width:11px}
+  .tools button{padding:0 4px}
+  .tools svg{width:17px}
+  footer{padding-inline:7px;gap:3px;font-size:13px}
+  .switch{gap:5px}
+  #light button{padding:0 6px}
+  #player .picker{width:105px}
+  #player{gap:1px}
+}
+#actions{position:absolute;right:var(--edge);top:var(--edge);display:flex;gap:8px}
+#actions button{padding:0 16px 0 12px;min-height:48px;background:white;box-shadow:0 3px 15px #28202c26;border-radius:12px;font-size:14px;font-weight:650}
+#actions kbd{color:white;background:var(--accent);border:0;font-size:14px;min-width:25px;padding:4px}
+#actions button:hover{color:var(--accent)}
+#seatStatus{font-weight:600;min-width:108px;text-align:center}
+body.sitting #stick,body.sitting #dash,.clean #actions,.busy #actions{display:none!important}
+@media(max-width:560px),(max-height:500px){
+  #actions{right:auto;left:var(--edge);top:var(--edge)}
+  #actions button{min-height:40px;font-size:13px;padding:0 12px}
+  #actions kbd{font-size:12px;min-width:22px}
+}
+@media(max-width:500px) and (min-height:501px){
+  #actions{top:auto;bottom:142px}
+}
+@media(max-width:500px) and (min-height:501px) and (pointer:coarse){
+  #actions{left:8px;bottom:112px}
+  #actions button{padding:0 8px}
+  #actions kbd{display:none}
+  body.explore:not(.clean,.busy) #stick{left:10px;bottom:10px;width:92px;height:92px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="hide" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 8h18M3 16h18"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+  <symbol id="exit" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.5 7.3"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="spin" viewBox="0 0 24 24"><path d="M10 19c-5-.6-8-2.8-8-6s4.3-6 10-6 10 2.8 10 6c0 2.3-1.7 4.2-5 5.3M9 4l3 3-3 3"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+<header>
+  <div class="camera" role="group" aria-label="장소와 시점">
+    <button id="previous" title="이전 시점" aria-label="이전 시점"><svg><use href="#prev"/></svg></button>
+    <label class="picker"><select id="view" aria-label="시점"></select><svg><use href="#down"/></svg></label>
+    <button id="following" title="다음 시점" aria-label="다음 시점"><svg><use href="#next"/></svg></button>
+  </div>
+  <nav aria-label="장면 선택">
+    <button data-scene="uniform">교복</button>
+    <button data-scene="room">아무의 방</button>
+    <button data-scene="garden">로열가든</button>
+  </nav>
+  <div class="tools">
+    <button id="overview" title="세 장면 모아보기" aria-label="세 장면 모아보기"><svg><use href="#grid"/></svg><span>모아보기</span></button>
+    <button id="clean" title="메뉴 숨기기" aria-keyshortcuts="Escape" aria-label="메뉴 숨기기"><svg><use href="#hide"/></svg></button>
+    <button id="fullscreen" title="전체 화면" aria-label="전체 화면"><svg><use href="#full"/></svg></button>
+  </div>
+</header>
+<main>
+  <canvas aria-label="3D 장면" tabindex="0"></canvas>
+  <div class="zoom panel" role="group" aria-label="화면 조작">
+    <button id="near" title="확대" aria-label="확대"><svg><use href="#plus"/></svg></button>
+    <button id="far" title="축소" aria-label="축소"><svg><use href="#minus"/></svg></button>
+    <button id="home" title="등 뒤에서 보기" aria-keyshortcuts="R" aria-label="시점 복원"><svg><use href="#reset"/></svg></button>
+    <button id="center" title="아무 정면 보기" aria-keyshortcuts="F" aria-label="아무 정면 보기"><svg><use href="#person"/></svg></button>
+  </div>
+  <div id="stick" aria-label="이동"><i></i></div>
+  <button id="dash" aria-pressed="false">달리기</button>
+  <div id="actions">
+    <button id="drink" aria-keyshortcuts="T" hidden><kbd>T</kbd><span>차 마시기</span></button>
+    <button id="interact" aria-keyshortcuts="E" hidden><kbd>E</kbd><span></span></button>
+  </div>
+  <div id="status" role="status"><span>장면을 준비하고 있습니다.</span><button id="retry" hidden>다시 열기</button></div>
+</main>
+<footer>
+  <div id="player" role="group" aria-label="동작 재생">
+    <button id="playback" title="일시정지" aria-keyshortcuts="Space" aria-label="일시정지"><svg><use href="#pause"/></svg></button>
+    <span id="seatStatus" role="status" hidden></span>
+    <label class="picker"><select id="motion" aria-label="동작"></select><svg><use href="#down"/></svg></label>
+    <button id="replay" title="처음부터 재생" aria-label="처음부터 재생"><svg><use href="#reset"/></svg></button>
+  </div>
+  <div class="options">
+    <div id="light" role="group" aria-label="시간대">
+      <button data-light="day" aria-pressed="true"><svg><use href="#sun"/></svg>낮</button>
+      <button data-light="night" aria-pressed="false"><svg><use href="#moon"/></svg>밤</button>
+    </div>
+    <button id="party" class="switch" role="switch" aria-checked="false" hidden>행사 장식<i></i></button>
+    <button id="rotate" class="switch" role="switch" aria-checked="false" hidden><svg><use href="#spin"/></svg>자동 회전<i></i></button>
+  </div>
+</footer>
+<dialog id="gallery" aria-labelledby="allTitle">
+  <div class="row"><h2 id="allTitle">모아보기</h2><button id="back" title="닫기" aria-label="모아보기 닫기"><svg><use href="#close"/></svg></button></div>
+  <div class="previews">
+    <button data-open="uniform"><img loading="lazy" src="./assets/preview-0.b78a7c29cd51.jpg" alt=""><span>교복<svg><use href="#next"/></svg></span></button>
+    <button data-open="room"><img loading="lazy" src="./assets/preview-1.66b460a22414.jpg" alt=""><span>아무의 방<svg><use href="#next"/></svg></span></button>
+    <button data-open="garden"><img loading="lazy" src="./assets/preview-2.a69de58559a6.jpg" alt=""><span>로열가든<svg><use href="#next"/></svg></span></button>
+  </div>
+</dialog>
+<noscript>3D 장면을 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+
+<script src="./assets/viewer.74690eacc61c.js"></script>
+</body>
 </html>
+
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->

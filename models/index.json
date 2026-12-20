@@ -1,0 +1,42 @@
+{
+  "info": [
+    {
+      "url": "amu/info.800e4bdb48b4.bin",
+      "size": 965928
+    }
+  ],
+  "uniform": [
+    {
+      "url": "amu/uniform-0.b124faeb9a0e.bin",
+      "size": 25165824
+    },
+    {
+      "url": "amu/uniform-1.cd347fafe4fb.bin",
+      "size": 25165824
+    },
+    {
+      "url": "amu/uniform-2.19f7d96fc66f.bin",
+      "size": 25165824
+    },
+    {
+      "url": "amu/uniform-3.1328ab236c8c.bin",
+      "size": 25165824
+    },
+    {
+      "url": "amu/uniform-4.ddac0895c1f4.bin",
+      "size": 20316236
+    }
+  ],
+  "room": [
+    {
+      "url": "amu-room/scene.46373ad94b90.bin",
+      "size": 6102441
+    }
+  ],
+  "garden": [
+    {
+      "url": "royal-garden/scene.252c1339494b.bin",
+      "size": 23475541
+    }
+  ]
+}
