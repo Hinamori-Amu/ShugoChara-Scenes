@@ -51,6 +51,9 @@ canvas:active{cursor:grabbing}
 #status{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;background:#f6f4f6;color:var(--muted);padding:24px;text-align:center}
 #retry{color:var(--accent);background:white}
 footer{border-top:1px solid var(--line);font-size:14px}
+.wardrobe{display:flex;align-items:center;justify-self:start;gap:9px;font-weight:600;white-space:nowrap}
+.wardrobe .picker{width:166px;border-radius:9px;background:var(--soft)}
+.wardrobe select{height:38px}
 .switch{justify-self:start;gap:9px;font-weight:600}
 kbd{border:1px solid var(--line);border-bottom-width:2px;padding:3px 5px;font:600 12px/1.25 "Segoe UI",sans-serif;border-radius:5px;min-width:23px;text-align:center}
 #stick,#dash{display:none}
@@ -109,6 +112,10 @@ body.busy footer,body.busy .panel{visibility:hidden}
   .panel button{padding:0 9px;min-height:39px}
   .picker select{height:39px}
   footer{display:flex;justify-content:space-between;gap:8px;padding-bottom:env(safe-area-inset-bottom)}
+  .wardrobe{font-size:13px;gap:6px}
+  .wardrobe .picker{width:142px}
+  .wardrobe select{padding:0 21px 0 3px;height:36px}
+  .wardrobe .picker svg{right:5px;width:13px}
   #player{gap:4px}
   #player .picker{width:148px}
   .options{gap:4px}
@@ -258,6 +265,21 @@ html:lang(ja) .previews span{line-height:1.5;word-break:normal;text-wrap:balance
   .tools button{padding:0 7px}
   .language{width:33px}
 }
+@media(max-width:600px){
+  body:not(.solo) .switch{padding-inline:5px;gap:6px;font-size:13px}
+  body:not(.solo) #light svg,#rotate svg{display:none}
+  #player .picker{width:136px}
+  #player .picker select{padding:0 20px 0 4px}
+  #player .picker svg{right:4px}
+}
+@media(max-width:559px) and (min-height:501px),(max-width:539px){
+  body:not(.solo){--bottom:calc(98px + env(safe-area-inset-bottom))}
+  body:not(.solo) footer{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr 1fr;gap:0}
+  .wardrobe{grid-area:1/1/2/-1;justify-self:stretch;gap:12px;padding-left:6px}
+  .wardrobe .picker{flex:1;width:auto}
+  #player{grid-area:2/1;justify-self:start}
+  body:not(.solo) .options{grid-area:2/2}
+}
 @media(max-width:480px){
   :root{--top:90px}
   header{grid-template-columns:1fr auto;grid-template-rows:48px 1fr;padding:0 10px}
@@ -331,7 +353,7 @@ html:lang(ja) .previews span{line-height:1.5;word-break:normal;text-wrap:balance
     <button id="following" title="다음 시점" aria-label="다음 시점"><svg><use href="#next"/></svg></button>
   </div>
   <nav aria-label="장면 선택">
-    <button data-scene="uniform">교복</button>
+    <button data-scene="uniform">스튜디오</button>
     <button data-scene="room">아무의 방</button>
     <button data-scene="garden">로열가든</button>
   </nav>
@@ -359,6 +381,18 @@ html:lang(ja) .previews span{line-height:1.5;word-break:normal;text-wrap:balance
   <div id="status" role="status"><span>장면을 준비하고 있습니다.</span><button id="retry" hidden>다시 열기</button></div>
 </main>
 <footer>
+  <label class="wardrobe">의상
+    <span class="picker">
+      <select id="outfit" aria-label="의상 선택">
+        <option value="1">교복</option>
+        <option value="2">체크 원피스</option>
+        <option value="3">별빛 퍼레이드</option>
+        <option value="4">스포츠 클럽</option>
+        <option value="5">쇼콜라 케이프</option>
+      </select>
+      <svg><use href="#down"/></svg>
+    </span>
+  </label>
   <div id="player" role="group" aria-label="동작 재생">
     <button id="playback" title="일시정지" aria-keyshortcuts="Space" aria-label="일시정지"><svg><use href="#pause"/></svg></button>
     <span id="seatStatus" role="status" hidden></span>
@@ -384,7 +418,7 @@ html:lang(ja) .previews span{line-height:1.5;word-break:normal;text-wrap:balance
 </dialog>
 <noscript>3D 장면을 보려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
 
-<script src="./assets/viewer.790ebf406a29.js"></script>
+<script src="./assets/viewer.57c1000efef8.js"></script>
 </body>
 </html>
 

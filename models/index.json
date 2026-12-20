@@ -1,42 +1,60 @@
 {
   "info": [
     {
-      "url": "amu/info.1ec30bc05f3f.bin",
-      "size": 1250110
+      "url": "amu/info.364760dbf6c2.bin",
+      "size": 966227
     }
   ],
   "uniform": [
     {
-      "url": "amu/uniform-0.7c259c92c3a0.bin",
+      "url": "amu/uniform-0.a9b5a41369ad.bin",
       "size": 25165824
     },
     {
-      "url": "amu/uniform-1.b638dc67bd94.bin",
+      "url": "amu/uniform-1.2a1de3faa960.bin",
       "size": 25165824
     },
     {
-      "url": "amu/uniform-2.6d31416a1de2.bin",
+      "url": "amu/uniform-2.0809a55e9a9c.bin",
       "size": 25165824
     },
     {
-      "url": "amu/uniform-3.868326ab3a5e.bin",
+      "url": "amu/uniform-3.811f2db5d692.bin",
       "size": 25165824
     },
     {
-      "url": "amu/uniform-4.5dffbf3052b3.bin",
-      "size": 25165824
-    },
+      "url": "amu/uniform-4.a21d688f13f5.bin",
+      "size": 16168071
+    }
+  ],
+  "wardrobe": [
     {
-      "url": "amu/uniform-5.db7c16bcb7f6.bin",
-      "size": 25165824
-    },
+      "url": "amu/wardrobe-0.5569c5bdd699.bin",
+      "size": 3790192
+    }
+  ],
+  "dance05": [
     {
-      "url": "amu/uniform-6.9258f5c0f06d.bin",
-      "size": 25165824
-    },
+      "url": "amu/dance05-0.9b1dc0e27f1c.bin",
+      "size": 30040303
+    }
+  ],
+  "dance29": [
     {
-      "url": "amu/uniform-7.2f414fc573df.bin",
-      "size": 16233127
+      "url": "amu/dance29-0.7c9fc390f8e5.bin",
+      "size": 35732371
+    }
+  ],
+  "dance35": [
+    {
+      "url": "amu/dance35-0.299d5d9579d1.bin",
+      "size": 34329446
+    }
+  ],
+  "dance48": [
+    {
+      "url": "amu/dance48-0.253a821d531c.bin",
+      "size": 31222732
     }
   ],
   "room": [
