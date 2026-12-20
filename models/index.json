@@ -1,30 +1,42 @@
 {
   "info": [
     {
-      "url": "amu/info.06676d149bee.bin",
-      "size": 966069
+      "url": "amu/info.8acf56d42af4.bin",
+      "size": 1250105
     }
   ],
   "uniform": [
     {
-      "url": "amu/uniform-0.b124faeb9a0e.bin",
+      "url": "amu/uniform-0.ee1a1b93f806.bin",
       "size": 25165824
     },
     {
-      "url": "amu/uniform-1.cd347fafe4fb.bin",
+      "url": "amu/uniform-1.fc2a5e05165a.bin",
       "size": 25165824
     },
     {
-      "url": "amu/uniform-2.19f7d96fc66f.bin",
+      "url": "amu/uniform-2.cb5e4d508926.bin",
       "size": 25165824
     },
     {
-      "url": "amu/uniform-3.1328ab236c8c.bin",
+      "url": "amu/uniform-3.dd58c5e55dcc.bin",
       "size": 25165824
     },
     {
-      "url": "amu/uniform-4.ddac0895c1f4.bin",
-      "size": 20316236
+      "url": "amu/uniform-4.6bfec8165178.bin",
+      "size": 25165824
+    },
+    {
+      "url": "amu/uniform-5.d0329ba3c7ba.bin",
+      "size": 25165824
+    },
+    {
+      "url": "amu/uniform-6.8fcca235b426.bin",
+      "size": 25165824
+    },
+    {
+      "url": "amu/uniform-7.d6c505b98271.bin",
+      "size": 2562668
     }
   ],
   "room": [
